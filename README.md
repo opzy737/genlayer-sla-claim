@@ -219,4 +219,7 @@ text:
             "claim_filed_at": self.claim_filed_at,
             "verdict": self.verdict,
             "verdict_reason": self.verdict_reason,
-        }
+        }## Running tests
+
+pip install genlayer-test
+gltest --network localnet tests/test_sla_claim.py
