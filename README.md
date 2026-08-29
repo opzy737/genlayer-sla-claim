@@ -25,8 +25,8 @@ class SLAClaim(gl.Contract):
     provider: str
     client: str
     sla_terms: str
-    penalty_amount: int
-    deposited_amount: int
+    penalty_amount: u256
+    deposited_amount: u256
     status: str  # "pending_funds" | "active" | "claimed" | "resolved" | "cancelled"
 
     claim_description: str
@@ -34,14 +34,14 @@ class SLAClaim(gl.Contract):
     provider_response: str
     provider_response_url: str
 
-    response_deadline_hours: int
+    response_deadline_hours: u256
     claim_filed_at: str  # ISO timestamp, set when claim is filed
 
     verdict: str          # "breach" | "no_breach" | ""
     verdict_reason: str
 
     def __init__(self, provider: str, client: str, sla_terms: str,
-                 penalty_amount: int, response_deadline_hours: int = 48):
+                 penalty_amount: u256, response_deadline_hours: u256 = u256(48)):
         self.provider = provider
         self.client = client
         self.sla_terms = sla_terms
