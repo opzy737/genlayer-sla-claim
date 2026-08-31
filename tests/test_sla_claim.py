@@ -16,7 +16,7 @@ from pathlib import Path
 from gltest import get_contract_factory
 from gltest.assertions import tx_execution_succeeded
 
-CONTRACTS_DIR = Path(__file__).parent.parent / "contracts"
+CONTRACTS_DIR = Path(__file__).parent.parent
 
 
 def deploy_contract():
